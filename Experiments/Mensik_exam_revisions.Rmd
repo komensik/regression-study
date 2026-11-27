@@ -11,6 +11,32 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Problem 1
 
+In another question, I'm given that when
+
+Zi = 1,
+
+Yi(1) = 12 and Yi(0) = 5,
+
+Yi(1) = 14 and Yi(0) = 12,
+
+Zi = 0,
+
+Yi(1) = 10 and Yi(0) = 8,
+
+Yi(1) = 2 and Yi(0) = 10
+
+I say that
+
+E[Y(0)] = (5+8+12+10) / 4 = 8.75
+
+E[Y(1)] = (12+10+14+2)/4 = 9.5
+
+the true average treatment effect is 8.75 - 9.5 = 0.75
+
+the ATE estimate is 13-9 = 4
+
+Please check these answers
+
 ### 1a
 
 $$E[Y_i(0)] = 8.75 $$
@@ -53,6 +79,40 @@ $$E[Y_i(1) - Y_i(0)]= 9.5 - 8.75 = 0.75$$
 
 ## Problem 2
 
+We're told of an experiment where two treatments are assigned randomly: treatment 1 is getting a pamphlet for a candidate, treatment 2 is getting canvassed by a canvasser in support of a candidate. Treatments were cross-randomized, creating four conditions:
+
+pure control: pamphlet = 0, canvas = 0
+
+canvass only: pamplet = 0, canvass = 1
+
+pamphlet only: pamphlet = 1, canvass = 0
+
+both: pamphlet = 1, canvass = 1
+
+we're given the following vote share estimates for the candidate:
+
+pure control: 0.23
+
+canvass only: 0.28
+
+pamphlet only: 0.24
+
+both: 0.31
+
+We're told the researcher runs an OLS regression with the following specification:
+
+voteshare = B_0 + B_1\*pamphlet only + B_2\*canvass only + B_3(pamphlet\*canvass)
+
+We're to estimate B0, B1, B2, and B3.
+
+I say B0 is 0.23
+
+B1 is 0.23+0.24 = 0. 47
+
+B2 is 0.23 + 0.28 = 0.51
+
+B3 is 0.23 + 0. 31=0.54
+
 ### 2b
 
 0.23+0.24 = 0. 47
@@ -84,11 +144,15 @@ $$E[Y_i(1) - Y_i(0)]= 9.5 - 8.75 = 0.75$$
 
 For any pre-treatment variable like Xpre, we know Xpre(1)=Xpre(0). By conditioning on Xpre, what estimand is the DIM estimator recovering?
 
-### 3c. 
+### 3c.
+
+In a next problem, we're told about an experiment where there are two attention checks, one which happens before randomization and one that happens after randomization. we're asked:
 
 For any post-treatment variable X post, what takes the value Xpost(1) when the subject is assigned to treatment, and Xpost(0) when they are assigned to control.
 
 By conditioning on Xpost = 1, what estimand is the difference in means estimator recovering
+
+what I remember is that I should think about "types" in this set up in a similar structure as compliers etc. I can't remember exactly. I think it was something like attentine, inattentive, always attentive, never attentive? I can't find the most relevant course material for this one. can you walk me through it and explain your sources/reasoning?
 
 ## Problem 4
 

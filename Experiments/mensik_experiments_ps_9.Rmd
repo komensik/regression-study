@@ -1,0 +1,335 @@
+---
+title: "mensik_experiments_ps_9"
+author: "Kristina Mensik"
+date: "2026-11-16"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(estimatr)
+library(randomizr)
+library(tidyverse)
+
+```
+
+Problems in Chapter 8:
+1
+3
+4,
+5,
+6
+10
+
+## Question 1
+
+### a 
+This connotes that the potential outcomes for a subject $i$ respond to $i's$ treament status alone, or the non-interference assumption.  The bolded $d$ refers to a vector of treatment assignments for all subjects while $d$ (not bold) is just for a given subject.
+
+### b
+Spillovers create groups of units that have the same treatment exposure regardless of the intent of randomization. 
+
+### c
+Non-interference could be violated by spillovers particularly if subjects come to anticipate some future treatment (ie, I know I will get the marshmellow at lunch so my blood pressure starts rising in anticipation at breakfast). Alternatively, persistance could cause the same problem from the other end. 
+
+### d. 
+
+Waitlists or step-wedge designs are useful because they compare subjects between experimental conditions over time so a single subject effectively functions as multiple subjects and overtime offer advantages of both between and within subjects design.
+
+## Question 3
+
+### a
+It's that a student's potential outcomes depend on the treatment status of their class alone.
+
+### b
+It's the ATE, and excludes between but includes within-classroom spillovers.
+
+## Question 4
+
+### a 
+For each horse pair (i) and (j), the PO's are $Y_i(d_j = 1, d_i = 1)$, $Y_i(d_j = 1, di=0$, $Y_i$, $Y_i(d_j = 0, d_i = 1)$ and $Y_i(d_j = 0, d_i = 0)$. 
+
+Non interference assumes that, within the pair, a horse's own PO's are only products of treatment assingment of other horse pairs.
+
+### b 
+The parameter is the change in bets on each horse pair from a bet placed on one horse in the pair. 
+
+## Question 5
+
+### a
+The treatment effect of receiving mail addressed to subject $i$ is conditioned by the proportion of zip code treated and $i$'s treatment status, so $i$ could:
+
+a. be treated while the whole zip code is treated
+b. be untreated while the whole zip cod eis untreated
+c. be treated when half the zip code is treated
+d. be untreated when half the zip code is treated. 
+
+That meansthe effect is $E[Y_{0.5,1} - Y_{0.5,0}]$.
+
+### b. 
+The spillover effects:
+a. $E[Y_{1,1} - Y_{0.5,1}]$ when treatment status is held at treated
+b. $E[Y_{0.5,0} - Y_{0,0}]$ when treatment status is held at untreated
+
+### c. 
+
+If we used the difference in mean of treated single member households from untreated single memberhouseholds in 0.5 treated zipcodes, these would be unbiased under successful randomization.
+
+### d. 
+
+```{r}
+
+
+mean_a <- (1316/6377)*100
+
+mean_b <- (1021/6217)*100
+
+mean_c <- (620/2949)*100
+
+mean_d <- (526/3316)*100
+
+direct_effect <- mean_c - mean_b
+
+direct_effect
+
+# indirect effects
+
+print(mean_a - mean_c)
+
+print(mean_b - mean_d)
+
+```
+It seems the magnitude is small and negative, but the direction is consistent with the information provided. 
+
+## Question 6
+
+```{r}
+
+table <- data.frame(
+  village = seq(1:5),
+  Y_00 = c(0,6,0,6,6),
+  Y_10 = c(2,2,4,6,NA),
+  Y_01 = c(0,10,4,6,3)
+)
+
+Prs <- data.frame(
+  pr_Y_00 = c(0.6,0.4,0.4,0.6,0.8),
+  pr_Y10 = c(0.2,0.4,0.4,0.2,0),
+  pr_Y01 = c(0.2,0.2,0.2,0.2,0.2)
+)
+
+```
+
+### a
+
+Y_00 - Y-01 | pr of PO per subject (so IPW)
+
+```{r}
+
+Y01_6a <- ((1) / (1/0.4)) * (0 / 0.2)
+
+Y00_6a <- ((1) / ((1/0.4)+(1/0.6)+(1/0.8))) * ((0/0.4) + (6/0.6) + (6/0.8))
+
+Y01_6a - Y00_6a
+
+```
+
+### b
+
+```{r}
+
+Y10_6b <- ((1) / (1/0.4)) * (2 / 0.4)
+
+Y00_6b <- ((1) / ((1/0.4)+(1/0.6))) * ((0/0.4) + (6/0.6))
+
+Y10_6b - Y00_6b
+
+```
+
+### c
+
+```{r}
+Y01_6a - Y00_6b
+```
+
+### Question 10
+
+```{r}
+q10 <- read.csv("/Users/kom11/Documents/GitHub/regression-study/Experiments/Hough_WorkingPaper_2010.csv")
+
+```
+
+### a
+
+The first assumption is that effects of running are limited to the day of the run. That is not realistic (soreness, or just feeling better from accumulated exercise).
+
+The second assumption would be that there's no anticipation. That is, ancipation of running does not affect Tetris. Personally, sometimes when I know I have a nice break coming up, my concentration gets the boot. Maybe this is less of a problem if she randomized by drawing cards out of a hat and really does not know which day will be which. 
+
+But that may be less relevant here, where the assumption is that anticipation of running on future days does not affect Tetris performance beforehand. Last, it seems unlikely that treatment was constant, or that one would actually run at the same level across days. Over time, I would come to think that assignment to running/walking had something to do with what was being studied, so I could imagine myself playing Tetris more conscientiously rather than halfheartedly on running days. 
+
+### b
+
+```{r}
+
+data_10<-na.omit(q10)
+
+#DIM to calc ATE
+
+dim <- difference_in_means(tetris ~ run, data = data_10)
+dim_ate <- dim$coefficients
+print(dim_ate)
+
+# set seed
+
+set.seed(6081709)
+
+# RI
+
+# declare
+
+declaration <- declare_ra(nrow(data_10), prob = mean(data_10$run))
+declaration
+
+# matrix of rando permutations
+
+permmatrix <- obtain_permutation_matrix(declaration)
+
+# vector for results
+
+dim_estimtes <- c()
+
+# loop
+
+for(i in 1:ncol(permmatrix)){
+  data_10$ri <- permmatrix[, i]
+
+  treatedmean <- mean(data_10$tetris[data_10$ri == 1])
+  controlmean <- mean(data_10$tetris[data_10$ri == 0])
+  
+  dim_loop <- treatedmean - controlmean
+  dim_estimtes <- c(dim_estimtes, dim_loop)
+}
+
+print(mean(abs(dim_estimtes) >= abs(dim_ate)))
+
+```
+
+I get a p-val of 0.0089 which suggests by conventional standards we can reject the sharp null. 
+
+### c
+```{r}
+
+names(data_10)
+dat <- data_10 %>%
+  arrange(day) %>%                        
+  mutate(tetris_prev = lag(tetris)) %>%   #lag
+  filter(!is.na(tetris_prev))
+
+
+
+obs_diff <- with(dat, mean(tetris_prev[run == 1]) - mean(tetris_prev[run == 0]))
+
+
+set.seed(608170)
+
+sims <- replicate(10000, {
+  
+  fake_run <- sample(dat$run)
+  
+  mean(dat$tetris_prev[fake_run == 1]) - mean(dat$tetris_prev[fake_run == 0])
+  
+})
+
+
+obs_diff
+mean(abs(sims) >= abs(obs_diff))
+```
+
+The p value is small enough to be rejected at conventional levels, but this doesn't allow us to confirm the true effect. We can say the value is consistent with no anticipation effect 
+
+### d
+
+```{r}
+
+dim <- difference_in_means(gre ~ run, data = data_10)
+dim_ate <- dim$coefficients
+print(dim_ate)
+
+# set seed
+
+set.seed(6081709)
+
+# RI
+
+# declare
+
+declaration <- declare_ra(nrow(data_10), prob = mean(data_10$run))
+declaration
+
+# matrix of rando permutations
+
+permmatrix <- obtain_permutation_matrix(declaration)
+
+# vector for results
+
+dim_estimtes <- c()
+
+# loop
+
+for(i in 1:ncol(permmatrix)){
+  data_10$ri <- permmatrix[, i]
+
+  treatedmean <- mean(data_10$tetris[data_10$ri == 1])
+  controlmean <- mean(data_10$tetris[data_10$ri == 0])
+  
+  dim_loop <- treatedmean - controlmean
+  dim_estimtes <- c(dim_estimtes, dim_loop)
+}
+
+print(mean(abs(dim_estimtes) >= abs(dim_ate)))
+
+```
+
+They do not appear to be so.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

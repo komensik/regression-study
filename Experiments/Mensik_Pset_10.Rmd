@@ -1,0 +1,80 @@
+---
+title: "Mensik Pset 10"
+author: "Kristina Mensik"
+date: "2026-11-20"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Chapter 10, questions
+1 (a, b, c ,d e)
+2
+3
+5 (a, b, c, d)
+6 (a, b, c)
+9 (a, b, c )
+
+## Question 1
+
+### a
+In this case, the direct effect of Zi on Yi is the part of the effect of Z on Y that does not pass through M. This is coefficient ($d$) in 10.3. Usually we would call the direct effect that of Z on Y when the mediator is held fixed at a given treatment status.
+
+The indirect effect that Zi transmits through Mi to Yi is a*b, a product of the change in $M_i$ from $Z_i$ times the change in $Y_i$ from $M_i$.
+
+### b
+Total effect = direct effect + indirect effect breaks down when  
+parameters of the three equations vary across subjects because the product of the expected value of $a_i$ and $b_i$ is not the same as the product of the values themselves. The expected value of the product of $a_i$ and $b_i$ is = $E[a_i]E[b_i] + Cov(a_{i}b_{i})$.
+
+### c
+Suppose effect of Mi on Yi varies from one subject to the next. Show that the indirect effect of Zi onYi is zero when the treatment effet of Zi on Mi is zero for all subjects. 
+
+The indirect effect of $Z_i$ on $Y_i$ is $a * b$, and anything multiplied by 0 is 0, so when the treatment effect of $Z_i$ on $M_i$ is 0, the indirect effect is 0 (no effect on $Z_i$ is channeled through the mediator).
+$$
+Y_i = \alpha_3 + dZ_i + bM_i + e_i
+$$
+### d
+The complex potential outcome $Y_i(M_i(0),1)$ defies empirical investigation because. . .
+
+### e
+
+In the causal effect, we set the mediator on or off, regardless of the value it would hypothetically take conditional on treatment status, so it explains just the associated change in Yi with Mi, the change in Yi from treatment that operates through the mediator. These values might be the same in a scenario where treatment actually turns a mediator on or off ($M_i(1)$ would = 1, $M_i(0)$ would = 0).
+
+## Question 2
+Encouragement designs for studying mediation are like instrumental variables, where the IV is encouragement and the treatment is the mediator.The requisite assumptions are non-interference, monotonicity (no defiers, so the iv/encouragement would not reduce the mediator), and excludability: the IV (encouragement) only affects the outcome through the mediator.
+
+## Question 3
+### a
+
+```{r}
+
+```
+
+### b
+### c
+### d
+## Question 5
+
+### a
+### b
+### c
+### d
+
+## Question 6
+
+### a
+### b
+### c
+
+## Question 9
+
+### a
+### b
+### c
+
+
+
+
+

@@ -1,0 +1,225 @@
+---
+title: "mensik_pset_5_correct_chapter"
+author: "Kristina Mensik"
+date: "2026-10-12"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+
+
+library(tidyverse)
+library(randomizr)
+library(estimatr)
+
+
+
+```
+
+CHAPTER 9: Hetero Treatment Effects Assigned problems: 3, 4, 5, 6a, 8
+
+## Question 3
+
+```{r}
+
+potential_ocs_schedule <- data.frame(
+                "Block" = c("A", "A", "A", "A", "B", "B", "B", "B"),
+                "Subject" = c ("A-1", "A-2", "A-3", "A-4", "B-1", "B-2", "B-3", "B-4"),
+                "Y0" = c(0, 1, 1, 2, 2, 3, 4, 4),
+                "Y1" = c(2, 5, 3, 1, 3, 3, 9, 7)
+                )
+
+
+# sort unblocked values, ascending order
+ascending_values_Y0 <- sort(potential_ocs_schedule$Y0)
+ascending_values_Y1 <- sort(potential_ocs_schedule$Y1)
+
+#covariance (max)
+
+cov_max <- cov(ascending_values_Y0, ascending_values_Y1)
+
+# sort unblocked values, descending order 
+
+descending_values_Y0 <- sort(potential_ocs_schedule$Y0)
+descending_values_Y1 <- sort(potential_ocs_schedule$Y1, decreasing = TRUE)
+
+# covariance (min)
+
+cov_min <- cov(descending_values_Y0, descending_values_Y1)
+
+# then for block A
+
+block_A <- potential_ocs_schedule[potential_ocs_schedule$Block == "A", ]
+
+cov_max_A <- cov(sort(block_A$Y0), sort(block_A$Y1)) # in 1 step instead 
+cov_min_A <- cov(sort(block_A$Y0), sort(block_A$Y1, decreasing = TRUE))
+
+# then for block B
+
+block_B <- potential_ocs_schedule[potential_ocs_schedule$Block == "B", ]
+
+cov_max_B <- cov(sort(block_B$Y0), sort(block_B$Y1))
+cov_min_B <- cov(sort(block_B$Y0), sort(block_B$Y1, decreasing = TRUE))
+
+# take blockwise results and aggregate
+
+cov_max_blocked <- (cov_max_A + cov_max_B) / 2
+
+cov_min_blocked <- (cov_min_A + cov_min_B) / 2
+
+range_unblocked <- cov_max_blocked - cov_min_blocked
+
+range_blocked <- cov_max - cov_min
+
+range_blocked
+
+range_unblocked
+
+
+```
+
+Possible covariance is between 4 (blocked) and (when no blocking is used) 7.29.
+
+## Question 4
+
+We would use two CATEs to test the hypothesis that the treatment effects in one group (ie men) are different than the treatment effects in another (ie women). If two groups are not distinguishable, we would expect the difference between their CATEs to be 0. You model an interaction to capture the difference in CATE's. If the results are significant, you can reject the null that the interaction = 0, which means the treatment effect would be the same for both sub groups. So in this case, the researcher seems to be conflating this with whether a subgroup's own CATE is significantly different from zero -- that alone does not let you determine the treatment only works for men.
+
+Moreover, while the treatment effect for men but not women is distinct from 0, there isn't evidence that this reflects sample sizes or having four times as many men in a study as women.
+
+## Question 5
+
+#### a
+
+```{r}
+5-4
+```
+
+#### b
+
+1
+
+#### c
+
+1
+
+#### d
+
+1
+
+#### e
+
+$\alpha_0$ = 3
+
+$\alpha_1$ = 1
+
+$\alpha_2$ = 1
+
+$\alpha_3$ = (5 - (3+1+1)) = 0
+
+This shows three causal effects of randomization to treatment conditions: that of each treatments (loans alone and training alone), and that of their interaction. Both getting loans alone and getting training alone are associated with an increase in income of 1. Getting a loan increases the effect of training by 0 (it doesn't); similarly, getting training does not increases the effect of a loan. It seems right to me that this would be the case when their respective solo coefficients are equal to one another.
+
+#### f
+
+E reported treatment by treatment interactions.
+
+Here, it looks like the association between having business skills and getting a loan is negative – that people with business skills.
+
+In this case, skills is a coefficient on observational data – it isn't a causal effect. Skills \* loans then is also not a causal effect (is also descriptive, and still helpful!). Instead it's a descriptive 'CATE' of loans for a given block that captures the moderating association between prior business skills and change in the treatment.
+
+## Question 6
+
+#### a
+
+```{r, echo = T, include = T, warning = F}
+
+diners <- read.csv("Rind_Bordia_JASP_1996.csv") 
+
+# setting seed
+
+set.seed(312608179)
+
+# ATE
+
+m_diners <- lm_robust(diners$tip ~ diners$happyface)
+
+ate <- m_diners$coefficients [2]
+
+# sharp null hypothesis: treatment effect has zero variance
+# -> schedule potential outcomes 
+
+diners <- 
+  diners %>% 
+  mutate(
+    y0_null = case_when(
+      happyface == 0 ~ tip, 
+      happyface == 1 ~ tip - ate
+    ), 
+    y1_null = case_when(
+      happyface == 1 ~ tip, 
+      happyface == 0 ~ tip + ate
+    )
+  )
+
+# RI
+
+# declare
+
+declaring <- declare_ra(N = nrow(diners), m = sum(diners$happyface))
+
+# permutation matrix 
+
+permmatrix <- obtain_permutation_matrix(declaring)
+
+# empty vector
+
+var_vector <- rep(NA, 10000)
+
+# differences in variances for every permutation
+
+for (i in 1:10000) {
+  diners <- 
+    diners %>% 
+    mutate(d_temp = permmatrix[, i])
+  
+  var_vector[i] <- 
+    var(diners$y1_null[diners$d_temp == 1]) - 
+    var(diners$y0_null[diners$d_temp == 0])
+}
+
+# real difference in variances
+
+actual_var_difs <- diners %>% 
+  group_by(happyface) %>% 
+  summarize(var = var(tip)) %>% 
+  pull(var) %>% 
+  diff()
+
+# calculating the p-value
+
+mean(abs(var_vector) >= abs(actual_var_difs))
+
+```
+The p-val (0.46) far exceeds 0.05. The null hypothesis of constant treatment effects can't be rejected. This is so circuital to think through: constant treatment effects means homogenous treatment effects (treatment effects don't differ across units). if we rejected this as a possibility that would mean heterogenous treatment effects. We can't reject this as a possibility, so we don't have clear reason (?) to worry about heterogenous treatment effects. 
+
+
+## Question 8
+
+#### a
+
+The ADV is the spread of outcomes across conditions: the variance of the outcome in the treatment group minus the variance of the outcome in the control group, regardless of direction (abs value). The larger the ADV, the more different the outcomes of one group from another. Put differently a higher ADV means one group's outcomes are more or less variable than the other group's.
+
+#### b
+
+We can use RI to test the null of constant treatment effects (whether the variance of the outcome variable in both groups is the same) by finding differences in variances for the sample, creating a table of potential outcomes for a world with constant treatment effects (use  estimated ATE to impute the counterfactual values of VarY1 and VarY0 for each obseration), and then use randomization inference to find p-values for differences in variances (if significant, we learn we can't reject the null and then might need to suspect heterogenous treatment effects).
+
+#### c
+
+The p value implied by the results (25,220 differences are as large or larger than 1.109 for 100k random assignments) = 2522/100,000 = 0.2522. Treatment effect heterogeneity is unlikely -- that is, we would not reject the null when there's just over a 1/4 probability of obtaining a value of 1,109 or more if constant treatment effects. 
+
+#### d
+No -- it doesn't imply that randomly encouraging people to travel abroad eliminate's Hajj's effect. The CATE does not say anything about the effect of previous travel on views about people from other countries. Travel could drive (or be correlated with) any number of other factors that help explain subgroup treatment effect differences. 
+

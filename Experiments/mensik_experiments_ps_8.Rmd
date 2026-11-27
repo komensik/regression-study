@@ -1,0 +1,317 @@
+---
+title: "mensik_experiments_pset_8"
+author: "Kristina Mensik"
+date: "2026-11-04"
+output: pdf_document
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(knitr)
+
+```
+
+## Question 1
+
+#### a
+
+$$
+r_i = r_i(0)(1-z_i)+r_i(1)z_i
+$$
+
+For subject $i$, $r_i(z)$ is whether or not their outcome data is
+reported for a given value of treatment assignment. That is,
+$r_i(z = 1)=1$ would mean the outcome data for $i$ is reported, and $i$
+is treated. We parlay non-interference to attrition, which lets us
+report this switching-equation-esque equation that shows the observed
+reporting outcome ($r_i$) is a function of each subject's treatment
+assignment and potential outcomes.
+
+#### b
+
+$$
+Y_i(z) = Y_i(z, r(z)=1) = Y_i(z, r(z)=0)
+$$ The exclusion restriction saysa subject's outcomes only respond to
+their treatment assignment (z). This is an extension of that logic: it
+assuming that outcomes are respond to their treatment assignment, not
+other things like whether or not they are reported. As with the
+exclusion restriction, this assumption enables identification by
+asserting that missingness isn't covaried with potential outcomes.
+
+#### c
+
+If-treated reporters report their outcomes when assigned to the
+treatment condition but not the control condition.
+
+#### d
+
+Extreme value bounds report how the estimated ATE varies across
+potential outcomes, estimating the consequences of attrition.
+
+## Question 2 -- check
+
+If the reporting status of some outcome $i$ is equal when $i$ is
+assigned to treatment or to control (always reporter or never
+reporter)...
+
+First, treatment and control group means are weighted averages of types.
+By assumption, this means the the treatment group mean is the weighted
+average of always-reporters and if-treated reporters. By assumption, the
+control group mean is the weighted average of always-reporters and
+if-control reporters.
+
+If we assume that there are only never and always reporters in a sample,
+that means we can can rule out if-treated and if-control reporters. The
+treatment and control mean then are both composed of always-reporters,
+and the DIM is a standard Y1-Y0.
+
+## Question 3
+
+#### a
+
+contstruct a schedule of potential outcomes where:
+
+-proportion of missing outcomes is expected to be different for the
+treatment and control groups -yet the DIM is unbiased when applied to
+observed outcomes in the treatment and control groups
+
+The DIM is unbiased if missingness and potential outcomes are
+independent. Missingness can be associated with treatment status and
+still independent of potential outcomes.
+
+If missingness in the treatment group and in the control group are still
+the same as missingness would appear in the real population outside the
+survey context, we can think of missingness as randomized, and apply the
+same assumption we would for expected values of Y1 and Y0 (converge on
+true value in the world).
+
+```{r, echo = T, include = T, warning = F}
+
+potential_outcomes_3 <- data.frame(
+  Y0 = c(0, 0, 0, 1, 0, 0, 0, 1),
+  Y1 = c(1, 0, 0, 1, 1, 0, 0, 1),
+  R0 = c(1, 1, 1, 1, 1, 1, 1, 1),
+  R1 = c(1, 1, 0, 0, 1, 1, 1, 1 )
+)
+
+kable(potential_outcomes_3,
+      caption = "PO Schedule",
+      align = "c")
+
+```
+
+#### a
+
+The proportion of missing outcomes is the same for the treatment and
+control groups.
+
+The DIM is biased when applied to observed outcomes in the treatment and
+control group.
+
+A biased DIM here means that missing outcomes are associated with
+potential outcomes. We don't observe outcomes above/below average by
+construction, or whatever the direction of the average unobserved
+outcomes, the expected potential outcomes will be biased opposite of
+that.
+
+```{r, echo = T, include = T, warning = F}
+
+potential_outcomes_3b <- data.frame(
+  Y0 = c(0, 0, 0, 1, 0, 0, 0, 1),
+  Y1 = c(1, 0, 0, 1, 1, 0, 0, 1),
+  R0 = c(0, 0, 0, 0, 0, 0, 0, 0),
+  R1 = c(0, 0, 1, 1, 0, 0, 0, 0 )
+)
+
+kable(potential_outcomes_3b,
+      caption = "PO Sched: ATE Bias",
+      align = "c")
+
+```
+
+## Question 4
+
+I use my same binary schedule to show that under some random
+assignments, researcher may estimate extreme value bounds that don't
+encompass the ATE
+
+```{r, echo = T, include = T, warning = F}
+PO_4 <- data.frame(
+  Y0 = c(0, 0, 0, 1, 0, 0, 0, 1),
+  Y1 = c(1, 0, 0, 1, 1, 0, 0, 1),
+  R0 = c(1, 1, 1, 1, 1, 1, 1, 1),
+  R1 = c(1, 1, 0, 0, 1, 1, 1, 1),
+  Z = c(1, 0, 1, 1, 0, 0, 0, 1)
+)
+
+kable(PO_4,
+      caption = "in process",
+      align = "c")
+```
+
+Referencing the above, I'm first filling in Y_obs, then upper/lower.
+
+```{r, echo = T, include = T, warning = F}
+
+PO_4 <- data.frame(
+  Y0 = c(0, 0, 0, 1, 0, 0, 0, 1),
+  Y1 = c(1, 0, 0, 1, 1, 0, 0, 1),
+  R0 = c(1, 1, 1, 1, 1, 1, 1, 1),
+  R1 = c(1, 1, 0, 0, 1, 1, 1, 1),
+  Z = c(1, 0, 1, 1, 0, 0, 0, 1),
+  Y_obs = c(1, 0, NA, NA, 0, 0, 0, 1),
+  Y_lower = c(1, 0, 0, 0, 0, 0, 0, 1),
+  Y_upper = c(1, 0, 1, 1, 0, 0, 0, 1)
+)
+
+kable(PO_4,
+      caption = "Po. Sched.",
+      align = "c")
+```
+
+The ATE is 4/8 - 2/8 = 0.25
+
+The lower and upper bounds of treatment:
+
+ATE's LB: lowest possible treatment mean and highest possible control
+mean
+
+treatment: (1+0+0+1)/4 = .5 control: 0+0+0+0/4 ATE = 0.5
+
+ATE's UB: highest possible treatment mean and lowest possible control
+mean
+
+treatment: 1+1+1+1/4 = 1 control: 0+0_0+0/4 = 0 ATE = 1
+
+bounds = [0.5, 1]
+
+We see that the ATE is not contained within the bounds.
+
+## Question 5
+
+(1) The presence/absence of difference between rates of missingness in
+    the control versus treatment group can indicate MIPO. For once, an
+    acronym is good:it suggests that missingness doesn't tell you about
+    the values of treated and untreated outcomes, and it might be
+    "innocuous" (p 219). However, that's not conclusive since the DIM
+    might still be biased (if missingness is associated with potential
+    outcomes).
+
+If difs are present, one needs to investigate the possibility of
+systematic differences.
+
+(2) Covariates predict missingness
+
+If we suspected MIPO, finding that covariates do not predict missingness
+can offer more reassurance of MIPO.
+
+If covariates predict missingness, finding out (that they do and) how
+can help determine what to do: assert a systematic source of missingness
+and use an IPW estimator.
+
+(3) Assessing whether the predictive relationship between missingness
+    and covariates differs between treatment and control groups
+
+This can let us identify ICRs or ITRs, and then use trimming bounds and
+report the ATE for always-reporters.
+
+## Question 8
+
+#### a
+
+| R    | White | Hispa |
+|No ID | 28    | 17    |
+|ID, A | 50    | 68    | 
+|ID, R | 28    | 26    | 
+|N     | 106   | 111   |
+
+Total No ID = 35
+ID Accepted: 118
+ID Rejected 54
+Total 217
+
+15.3 vs 28%
+
+pct hispanic asked for ID = 84.7
+pct white asked for ID = 73.6%
+
+of hispanics asked for ID, pct accepted: 73.2%
+of whites asked for ID, pct accepted 64.1%
+
+A conclusion that retailers discriminate against white in favor of Hispanics would I assume be predicated on the observation that a greater percentage of hispanics who were asked for ID had their ID accepted, without recognizing that a greater share of Hispanics were asked for ID in the first place. Though the lesson here is not to invent a different causal claim on observatioanl data, the story "Hispanics were treated as suspicious -- asked for ID at a higher rate -- only to have their ID accepted more often than white people; white people potentially ID'd more often on legitimate grounds and thus actually turn out to be underage more often" is more suggestive of a discrimination story.
+
+
+#### b 
+Extreme value bounds to fill in missing outcomes (acceptance or rejection of ID) for subjects who never presented ID, and interpret results. 
+
+```{r}
+#Lower bound: smallest val of Hisp-white 
+
+#if 17 missing are all 0
+
+(68+0)/111
+
+# hisp acceptance rate = 0.6126
+
+(50+28)/106
+
+# white acceptance rate = 0.7358
+
+0.6126 - 0.7358
+
+# = -1232 --> 12.3 percentage point lower acceptange rate for hispanic shoppers than white shoppers
+
+# upper bound
+
+# if 17 missing are all 0
+
+((68+17)/111) - ((50+0)/106)
+```
+
+Extreme value bounds are [-0.1232, 0.2941]. Hispanic shoppers would have an acceptance rate that is between 12.32 percentage points lower to 29.41 percentage points higher than white shoppers. This range does not feel particularly meaningful, other than to say that if the rate is higher, it would be twice as high as if it were lower. 
+
+#### c
+Trimming bounds -- remove rather than fill in for comperable T and C sizes for always reporters
+
+I think that ID's were requested more from Hispanics than whites is reason to support monotonicity.
+
+```{r}
+
+(94/111) - (78/106)
+
+# 0.1109
+
+94/111
+
+0.1109978/0.8468468
+
+# ~ 13.11% of hisp outcomes from if-hisp reporters
+
+#T bounds
+50/78
+
+(68-12)/(94-12) - (50/78)
+#0.0419
+
+
+(68/(94-12)) - (50/78)
+
+# = 0.1882
+```
+The trimming bounds are 4.19 to 18.82: found this way, Hispanic shoppers would have an acceptance rate that is between 4.19 percentage points higher to 18.82 percentage points higher than white shoppers. 
+
+## Question 9
+
+#### a
+
+There is a risk that covariates are related both to potential outcomes and household exposure to civil war, like the demographic or political composition of a neighborhood. There's a risk then of a biased ATE. It's possible that attribution unrelated to treatment assignment here could be MIPO if the researcher can condition on all possible covariates that are related to both, use IPW or redefine the estimand so that it estimates an ATE for a region removed from civil war exposure. 
+
+Imputing missing data in this kind of scenario feels like a stretch, because (a) it just feels a little distasteful at worst and fanciful at best (b) it seems like factors that contribute to the onset of civil war may be at work in observations prior to civil war. 
+
+#### (b)
+
+Here, I think bounding with data imputation might be the better bet. This isn't MIPO (attribution still seems both related to treatment assignment and potential outcomes: I'm not sure if it is so in all contexts, but at least in some, staying at a single address might increase the likelihood that a child finishes school, compared to a counterfactual where they move) and there are too many possible covariates to confidently condition on all. 
