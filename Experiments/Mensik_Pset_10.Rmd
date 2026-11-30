@@ -3,78 +3,528 @@ title: "Mensik Pset 10"
 author: "Kristina Mensik"
 date: "2026-11-20"
 output: pdf_document
+editor_options: 
+  markdown: 
+    wrap: 72
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-Chapter 10, questions
-1 (a, b, c ,d e)
-2
-3
-5 (a, b, c, d)
-6 (a, b, c)
-9 (a, b, c )
-
 ## Question 1
 
 ### a
-In this case, the direct effect of Zi on Yi is the part of the effect of Z on Y that does not pass through M. This is coefficient ($d$) in 10.3. Usually we would call the direct effect that of Z on Y when the mediator is held fixed at a given treatment status.
 
-The indirect effect that Zi transmits through Mi to Yi is a*b, a product of the change in $M_i$ from $Z_i$ times the change in $Y_i$ from $M_i$.
+In this case, the direct effect of $Z_i$ on $Y_i$ is the part of the
+effect of $Z$ on $Y$ that does not pass through $M$. This is coefficient
+($d$) in 10.3. Usually we would call the direct effect that of $Z$ on
+$Y$ when the mediator is held fixed at a given treatment status.
+
+The indirect effect that Zi transmits through Mi to Yi is a\*b, a
+product of the change in $M_i$ from $Z_i$ times the change in $Y_i$ from
+$M_i$.
 
 ### b
-Total effect = direct effect + indirect effect breaks down when  
-parameters of the three equations vary across subjects because the product of the expected value of $a_i$ and $b_i$ is not the same as the product of the values themselves. The expected value of the product of $a_i$ and $b_i$ is = $E[a_i]E[b_i] + Cov(a_{i}b_{i})$.
+
+Total effect = direct effect + indirect effect breaks down when\
+parameters of the three equations vary across subjects because the
+product of the expected value of $a_i$ and $b_i$ is not the same as the
+product of the values themselves. The expected value of the product of
+$a_i$ and $b_i$ is = $E[a_i]E[b_i] + Cov(a_{i}b_{i})$.
 
 ### c
-Suppose effect of Mi on Yi varies from one subject to the next. Show that the indirect effect of Zi onYi is zero when the treatment effet of Zi on Mi is zero for all subjects. 
 
-The indirect effect of $Z_i$ on $Y_i$ is $a * b$, and anything multiplied by 0 is 0, so when the treatment effect of $Z_i$ on $M_i$ is 0, the indirect effect is 0 (no effect on $Z_i$ is channeled through the mediator).
-$$
+Suppose effect of Mi on Yi varies from one subject to the next. Show
+that the indirect effect of Zi on Yi is zero when the treatment effet of
+Zi on Mi is zero for all subjects.
+
+The indirect effect of $Z_i$ on $Y_i$ is $a * b$, and anything
+multiplied by 0 is 0, so when the treatment effect of $Z_i$ on $M_i$ is
+0, the indirect effect is 0 (no effect on $Z_i$ is channeled through the
+mediator). $$
 Y_i = \alpha_3 + dZ_i + bM_i + e_i
-$$
-### d
-The complex potential outcome $Y_i(M_i(0),1)$ defies empirical investigation because. . .
+$$ \### d The complex potential outcome $Y_i(M_i(0),1)$ defies empirical
+investigation because. . .
 
 ### e
 
-In the causal effect, we set the mediator on or off, regardless of the value it would hypothetically take conditional on treatment status, so it explains just the associated change in Yi with Mi, the change in Yi from treatment that operates through the mediator. These values might be the same in a scenario where treatment actually turns a mediator on or off ($M_i(1)$ would = 1, $M_i(0)$ would = 0).
+In the causal effect, we set the mediator on or off, regardless of the
+value it would hypothetically take conditional on treatment status, so
+it explains just the associated change in Yi with Mi, the change in Yi
+from treatment that operates through the mediator. These values might be
+the same in a scenario where treatment actually turns a mediator on or
+off ($M_i(1)$ would = 1, $M_i(0)$ would = 0).
 
 ## Question 2
-Encouragement designs for studying mediation are like instrumental variables, where the IV is encouragement and the treatment is the mediator.The requisite assumptions are non-interference, monotonicity (no defiers, so the iv/encouragement would not reduce the mediator), and excludability: the IV (encouragement) only affects the outcome through the mediator.
+
+Encouragement designs for studying mediation are like instrumental
+variables, where the IV is encouragement and the treatment is the
+mediator.The requisite assumptions are non-interference, monotonicity
+(no defiers, so the iv/encouragement would not reduce the mediator), and
+excludability: the IV (encouragement) only affects the outcome through
+the mediator.
 
 ## Question 3
+
 ### a
+
+average effect of treatment on the mediator is change in value of the
+mediator when z = 1 minus that when z = 0: (8-4)/12 = 4/12 = 0.333
+
+### b
+
+![Highlights](mediation_3_b.jpg)
+
+### c
+
+average total effect of $Z_i$ on $Y_i$ is
+
+Y(m(z = 1), z = 1) - Y(m(z = 0), z = 0)?
+
+above is wrong
+
+The total effect lets M take whatever value Z gives it. Which of your
+colors already shows "Y when Z=1 and M takes its natural value", and
+which shows the same for Z=0?
+
+green - yellow
+
+8/12 - 4/12 = 0.33
+
+### d
+
+average direct effect of $Z_i$ on $Y_i$ holding $M_i$ constant at
+$M_i(0)$ : $Y_i(m_i(0) = _, z = 1) - Y_i(m_i(0) = _, z = 0)$
+
+NOPE:
+
+asterix - yellow
+
+7/12 - 4/12 = 3/12 = 0.25
+
+### e
+
+average direct effect of $Z_i$ on $Y_i$ holding $M_i$ constant at
+$M_i(1)$ : $Y_i(m_i(1) = _, z = 1) - Y_i(m_i(1) = _, z = 0)$
+
+green - \#
+
+8/12 - 5/12 = 3/12 = 0.25
+
+### f
+
+Average indirect effect that $Z_i$ transmits through $M_i$ to $Y_i$ when
+$Z_i = 1$
+
+$Y_i(m_i(z = 1) = _, z = 1) - Y_i(m_i(z = 0) = _, z = 1)$
+
+green - \*
+
+8/12 - 7/12 = 1/12
+
+### g
+
+Avg. indirect effect that t $Z_i$ transmits through $M_i$ to $Y_i$ when
+$Z_i = 0$
+
+$Y_i(m_i(z = 1) = _, z = 0) - Y_i(m_i(z = 0) = _, z = 0)$
+
+\# - yellow
+
+5/12 - 4/12 = 1/12
+
+### h
+
+In this example, the total effect of $Z_i$ does equal the sum of its
+average direct and average indirect effect:
+
+average direct effect: d + e /2 = 0.25
+
+average indirect effect: (1/12 + 1/12) / 2 = 1/12
+
+sum of = 3/12 + 1/12 = 4/12
+
+total effect? 4/12
+
+### i
+
+Average effect of $M_i$ on $Y_i$ when $Z_i = 0$:
+
+Potential outcomes over forms $M_i$ can take on (hypothetically) when
+$Z_i = 0$:
+
+$Y_i(m=0, z = 0)$ $Y_i(m=1, z = 0)$
+
+So:
+
+$Y_i(m=1, z = 0)- Y_i(m=0, z = 0)$
+
+(Sum of Yi(m = 0, z = 1) column minus sum of Yi(m=0, z = 0) column?)
+6/12 - 3/12 = 3/12
+
+### j
+
+Pretend that random assignment produced the first 6 observations
+assigned to control, second 6 assigned to treatment
+
+| observation | Z   | M   | Y   |
+|-------------|-----|-----|-----|
+| 1           | 0   | 0   | 0   |
+| 2           | 0   | 0   | 0   |
+| 3           | 0   | 1   | 0   |
+| 4           | 0   | 0   | 0   |
+| 5           | 0   | 0   | 0   |
+| 6           | 0   | 1   | 0   |
+| 7           | 1   | 0   | 0   |
+| 8           | 1   | 1   | 1   |
+| 9           | 1   | 1   | 1   |
+| 10          | 1   | 0   | 1   |
+| 11          | 1   | 1   | 1   |
+| 12          | 1   | 1   | 1   |
+
+If we regressed $Y_i$ on $M_i$ and $Z_i$:
+
+$Y = \beta_1intercept + \beta_2M + \beta_3Z_ + \beta_4\epsilon$
+
+would produce unbiased estimates of:
+
+- the direct effect of $Z_i$ on $Y_i$
+
+- the average effect of $M_i$ on $Y_i$
+
+This schedule of potential outcomes has an average direct effect of
+$Z_i$ on $Y_i$ that is the same when treatment is held fixed either at
+$Z_i = 0$ and $Z_i = 1$. Same with the average indirect effect. These
+features allow for unbiased estimation?
+
+## Question 5
+
+Possible Z:
+
+z = 1 = voter registration form and explanation of how to fill out and
+return them
+
+z = 0 = encouragement to donate books to a local library
+
+Y = voter turnout
+
+M = registered to vote
+
+N = 8
+
+### a
+
+Average effect of $Z_i$ (approached) on $M_i$ (registered)
+
+Within treatment = 0 group, $n_{control} = 500$
+
+0(400/500) + 0 (0/500) + 1(10/500) + 1(90/500)
+
+100/500 = 1/5 = 0.20
+
+Within treatment = 1 group, $n_{treatment} = 500$
+
+0(300/500) + 0(0/500) + 1(100/500) + 1(100/500)
+
+200/500 = 2/5 = 0.40
+
+Interpretation: being given a registration form and instructions
+increases the rate of registration by 20 percentage points.
+
+### b
+
+The average total effect of treatment on voter turnout $Y_i$
+
+Within treatment = 0 group, $n_{control} = 500$
+
+0(400/500) + 1 (0/500) + 0(10/400) + 1(90/400)
+
+90/400 voted
+
+Within treatment = 1 group, $n_{treatment} = 500$
+
+0(300/400) + 1(0/400) + 0(100/400) + 1(100/400)
+
+100/400
+
+Assignment to the voter registration form and instruction treatment
+appears to have increased the rate of voting by 10 percentage points.
+
+### c
 
 ```{r}
 
+jurisdiction <- data.frame(
+  treatment = c(0, 0, 0, 0, 1, 1, 1, 1),
+  registered = c(0, 0, 1, 1, 0, 0, 1, 1),
+  voted = c(0, 1, 0, 1, 0, 1, 0, 1),
+  N = c(400, 0, 10, 90, 300, 0, 100, 100)
+)
+
+model <- lm(jurisdiction$voted~ jurisdiction$treatment + jurisdiction$registered, weights = jurisdiction$N)
+summary(model)
+
 ```
 
-### b
-### c
-### d
-## Question 5
+This indicates that treatment had a negative *direct* effect on voting
+(-0.112), but the *indirect* effect (change $Y_i$ caused by change in
+$M_i$ from $Z_i$) is positive: 0.66. This means that an increase in
+voting from the voter registration form and instruction treatment is
+entirely mediated through registration. In general terms, it seems
+plausible that, basically, the people who vote instead of not voting
+because of treatment are people who were not previously registered to
+vote.
 
-### a
-### b
-### c
+But to actually ascribe causal interpretation to the regression
+coefficient associated with $M_i$, we need to assume two things: (1)
+constant treatment effects (that is, assume that for every person, the
+indirect effect treatment x registration is equivalent to *the expected
+value* of treatment x *the expected value* of registration ); (2) the
+disturbance terms of $M_i$ on $Y_i$ and $Z_i$ of both $Z_i$ and $M_i$ on
+$Y_i$ in this equation are independent.
+
+Taking assumption #2 first, it seems very likely that there are some
+causes of voting that this equation does not capture, that would be
+related to voter registration too: perhaps membership/participation in
+forms of civic association both mean you get canvassed and invited to go
+with a group to vote. Similarly, for #1, constant treatment effects, we
+know that participation in membership groups/civic associations, a form
+of civic engagement, is correlated with likelihood of voting. That is, I
+don't think that the idea that getting voter registration forms and
+instructions will have the same affect (both in terms of magnitude and
+even possibly direction – I could imagine a defier who does not like
+getting told what to do) - on everyone is reasonable.
+
 ### d
+
+Under these assumptions, the CACE of registration on turnout is -0.1.
+
+```{r}
+
+control <- jurisdiction[jurisdiction$treatment== 0, ]
+
+treated <- jurisdiction[jurisdiction$treatment== 1, ]
+
+control_registration <- sum(control$N[control$registered == 1]) / sum(control$N)
+
+treatment_registration <- sum(treated$N[treated$registered == 1]) / sum(treated$N)
+
+control_voted <-sum(control$N[control$voted == 1]) / sum(control$N)
+
+treated_voted <- sum(treated$N[treated$voted == 1]) / sum(treated$N)
+  
+cace <- (treated_voted - control_voted)/(control_registration-treatment_registration)
+
+cace
+```
 
 ## Question 6
 
+3 treatment conditions, 3 likely mediators
+
+| 1                     | 2                    | 3                   |
+|-----------------------|----------------------|---------------------|
+| threat of prosecution | fairness appeal      | information on norm |
+| fear of punishment    | concern for fairness | conformity          |
+
+Outcome measures:
+
+| Outcome 1         | Outcome 2      |
+|-------------------|----------------|
+| Mails explanation | Payment of fee |
+
+```{r}
+tv_treatments <- data.frame(
+  
+  group = c("None", "Standard", "Threat", "Norm", "ThreatxNorm", "Fairness", "ThreatxFairness"
+  ),
+  
+  letter = c(0, 1, 1, 1, 1, 1, 1),
+
+  threat   = c(0, 0, 1, 0, 1, 0, 1),
+  
+  norm     = c(0, 0, 0, 1, 1, 0, 0),
+  
+  fairness = c(0, 0, 0, 0, 0, 1, 1),
+  
+  fee_rate = c(0.0158, 0.0862, 0.0967, 0.0823, 0.0970, 0.0819, 0.0932),
+  
+  any_response = c(NA, 0.4309, 0.4501, 0.4070, 0.4277, 0.3882, 0.4281),
+  
+  N        = c(2586, 6858, 6694, 6825, 6960, 6920, 6750)
+  
+)
+
+#View(tv_treatments)
+
+```
+
 ### a
+
+The use of two control groups in this encouragement design
+("experimental manipulation of the mediator") aids the interpretation of
+results because it allows to estimate whether receiving any *kind* of
+letter has an effect, which makes it clearer what effect can be
+attributed to content of the letters. This means that we can control for
+any kind of fear of punishment, concern for fairness, or pressures to
+conform to norms that might be triggered by the receipt of a letter from
+the state regardless of the content of its message.
+
 ### b
+
+```{r}
+
+total_N <- sum(tv_treatments$N)
+
+# tv_treatments$weights <- c((2586/total_N), (6858/total_N), (6694/total_N), (6825/total_N), (6960/total_N), (6920/total_N), (6750/total_N))
+
+m_q6_pays <- lm(fee_rate ~ letter + threat + norm + fairness, data = tv_treatments, weights = N)
+
+m_q6_pays
+
+```
+
+Without including interactions, when we look at the coefficients on the
+pays model:
+
+The intercept tells us that not receiving a letter at all is associated
+with a 1.58% payment rate.
+
+Receiving a letter that is does not include a threat, appeal to norms,
+or fairness (the standard letter) is associated with a 6.95 percentage
+point increase in payment.
+
+Receiving a letter that includes a threat alone is associated with a 1.2
+percentage point increase in payment.
+
+Receiving a letter that includes information about the norm alone is
+associated with a 0.18 percentage point decrease in payment.
+
+Receiving a letter that includes an appeal to fairness alone is
+assocated with a 0.4 percentage point decrease in payment.
+
+```{r}
+
+m_q6_replies <- lm(any_response ~  threat + norm + fairness, data = tv_treatments, weights = N)
+
+m_q6_replies
+
+```
+
+Without including interactions, when we look at the coefficients on the
+any response model:
+
+The intercept tells us that receiving a standard letter is associated
+with a 42.72% payment rate.
+
+Receiving a letter that includes a threat alone is associated with a 2.6
+percentage point increase in payment (relative to the standard letter).
+
+Receiving a letter that includes information about the norm alone is
+associated with a 2.32 percentage point decrease in payment (relative to
+the standard letter).
+
+Receiving a letter that includes an appeal to fairness alone is
+assocated with a 3.248 percentage point decrease in payment (relative to
+the standard letter).
+
+```{r}
+
+m_q6_interaction_pays <- lm(fee_rate ~ letter + threat + norm + fairness + threat*norm + threat*fairness, data = tv_treatments, weights = N)
+
+m_q6_interaction_pays
+
+```
+
+The including interaction terms show that receiving a threat increases
+the effect of being reminded of a norm by 0.42 percentage points (same
+for norm on threat), and an appeal to fairness in a letter and threat
+are associated with a very small increase in the effect of the other on
+payment.
+
+```{r}
+
+m_q6_interaction_replies <- lm(any_response ~ threat + norm + fairness + threat:norm + threat:fairness, data = tv_treatments, weights = N)
+
+m_q6_interaction_replies
+
+```
+
+Including interaction terms show that receiving a threat or norm
+increases the effect of the other on responses by 0.15 percentage
+points, and an appeal to fairness in a letter and threat are associated
+with 2.07 percentage point increase in the effect of the other on
+payment.
+
+Significance isn't meaningful here because the model is fully stated
+(I'm forgetting the word) -- there's no leftover variation with which to
+estimate error/residuals.
+
 ### c
+
+Net net, the researchers may interpret these results as suggesting that
+receiving any letter -- regardless of its content -- drives most
+payment, and more payment than responses that offer explanations.
+Threats do mediate an increase in payment, and most of that is from
+threat alone rather than its interaction with reminders of norms or
+fairness.
 
 ## Question 9
 
 ### a
+
+Discuss the ways in which the treatments differ from one another.
+
+These treatments effectively ratchet up social desirability and contrast
+it with, or tease out the degree to which perceptions of civic duty are
+about social desireability.
+
+The first civic duty treatment could trigger social desirability
+pressure on its own -- one could feel that receiving the letter means
+they're being observed in some way -- but increasing the explicitness of
+that observation (you're being watched by some researchers, by some
+researchers and anyone who looks you up, by the above plus your
+neighbors, against whom you'll also be contrasted) would allow us to
+isolate a part of civic duty's mobilizing effect that is really about
+self-knowledge or self-conception and the feeling of duty alone.
+
+I do think its worth emphasizing that I see the last treatment condition
+as about both social pressure and self-comparison or having some
+potential standard against which to place one's civic "score."
+
 ### b
+
+How might these differences affect the interpretation of Table 10.2?
+
+The first treatment is associated with less than a 2 percentage point
+increase in voting. To me, the growing effect size as we move up the
+treatment ladder suggests that being reminded of civic dury in letter
+form may do less explanatory work than do social desirability pressures.
+That is, 29.7% of people in the study may already be mobilized by a
+sense of civic duty. I am also dubious about what this letter can do
+vis-a-vis duty, which I think of as both belief one comes to hold and
+affect. If the treatment were, for example, watching a vodeo about the
+March of Washington for example, I might expect the difference between
+the video alone and that plus the subsequent treatments to be smaller.
+
 ### c
 
+Suppose you were in charge of conducting one or more “manipulation
+checks” as part of this study. What sorts of manipulation checks would
+you propose, and why?
 
+We don't know whether respondents read the letters. Ideally, there would
+be a way to limit estimated effects to respondents who did read the
+letter. I'm imagining that, rather than a mailer, this is something like
+a YouTube or streaming service interactive ad. I've seen ads that ask
+you to choose which commercial you prefer, or are a poll. Let's say that
+rather than clicking an add or survey item, the screen shows viewers one
+of the treatment conditions, and asks them to voice-to-text or type in
+what they read on the screen.
 
-
-
+Alternatively, the mailer could include a postage-paid survey with
+questions about other forms of civic engagement they partake in. If it
+includes a question on plans to vvote, that could be compared against
+their actual vote outcome to estimate social desirability, and double as
+a way to at least see if the envelope was opened.
